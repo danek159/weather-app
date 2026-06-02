@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Погода в городе</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h1 class="card-title mb-3">Веб-приложение «Погода в городе»</h1>
+                    <p class="text-muted">Введите город, чтобы получить текущую температуру, влажность и скорость ветра.</p>
+
+                    <form method="post" class="d-flex gap-2">
+                        <input type="text" name="city" class="form-control" placeholder="Например: Москва, Вильнюс, Лондон" value="{{ city }}">
+                        <button class="btn btn-primary" type="submit">Показать</button>
+                    </form>
+
+                    {% if error %}
+                        <div class="alert alert-danger mt-3">{{ error }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if weather %}
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 class="h4">{{ weather.city }}</h2>
+                    <div class="row text-center mt-3">
+                        <div class="col-md-3 mb-3">
+                            <div class="border rounded p-3 bg-white">
+                                <div class="text-muted">Температура</div>
+                                <div class="fs-3">{{ weather.temperature }} °C</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="border rounded p-3 bg-white">
+                                <div class="text-muted">Влажность</div>
+                                <div class="fs-3">{{ weather.humidity }}%</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="border rounded p-3 bg-white">
+                                <div class="text-muted">Ветер</div>
+                                <div class="fs-3">{{ weather.wind_speed }} км/ч</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="border rounded p-3 bg-white">
+                                <div class="text-muted">Состояние</div>
+                                <div class="fs-5">{{ weather.description }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-muted mb-0">Время данных: {{ weather.time }}</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h4">История запросов</h2>
+                    {% if history %}
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle">
+                            <thead>
+                            <tr>
+                                <th>Город</th>
+                                <th>Температура</th>
+                                <th>Влажность</th>
+                                <th>Ветер</th>
+                                <th>Описание</th>
+                                <th>Время запроса</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for item in history %}
+                            <tr>
+                                <td>{{ item.city }}</td>
+                                <td>{{ item.temperature }} °C</td>
+                                <td>{{ item.humidity }}%</td>
+                                <td>{{ item.wind_speed }} км/ч</td>
+                                <td>{{ item.description }}</td>
+                                <td>{{ item.requested_at }}</td>
+                            </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted">История пока пустая.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
